@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Go-Back-N Simulator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="control-panel" aria-label="Simulator controls">
+      <div>
+        <p class="eyebrow">Sliding Window Protocol</p>
+        <h1>Go-Back-N Simulator</h1>
+      </div>
+
+      <div class="controls-grid">
+        <label>
+          Total frames
+          <input id="totalFrames" type="number" min="1" max="30" value="10">
+        </label>
+        <label>
+          Window size
+          <input id="windowSize" type="number" min="1" max="10" value="4">
+        </label>
+        <label>
+          Timeout (ms)
+          <input id="timeoutMs" type="number" min="300" max="5000" step="100" value="1200">
+        </label>
+        <label>
+          Lost frames
+          <input id="lostFrames" type="text" value="3" placeholder="Example: 3,7">
+        </label>
+        <label>
+          Lost ACKs
+          <input id="lostAcks" type="text" value="6" placeholder="Example: 2,5">
+        </label>
+      </div>
+
+      <div class="actions">
+        <button id="startBtn" type="button">Start</button>
+        <button id="stepBtn" type="button">Step</button>
+        <button id="resetBtn" type="button">Reset</button>
+      </div>
+    </section>
+
+    <section class="simulator" aria-label="Go-Back-N visualization">
+      <div class="lane sender-lane">
+        <div class="lane-label">Sender</div>
+        <div id="senderFrames" class="frames"></div>
+      </div>
+
+      <div class="network-lane">
+        <div id="packetLayer" class="packet-layer"></div>
+        <div class="wire"></div>
+      </div>
+
+      <div class="lane receiver-lane">
+        <div class="lane-label">Receiver</div>
+        <div id="receiverFrames" class="frames"></div>
+      </div>
+    </section>
+
+    <section class="status-panel" aria-label="Simulation status">
+      <div class="metric">
+        <span>Base</span>
+        <strong id="baseValue">1</strong>
+      </div>
+      <div class="metric">
+        <span>Next frame</span>
+        <strong id="nextValue">1</strong>
+      </div>
+      <div class="metric">
+        <span>Receiver expects</span>
+        <strong id="expectedValue">1</strong>
+      </div>
+      <div class="metric">
+        <span>Status</span>
+        <strong id="statusValue">Ready</strong>
+      </div>
+    </section>
+
+    <section class="log-panel" aria-label="Event log">
+      <h2>Event Log</h2>
+      <ol id="eventLog"></ol>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
